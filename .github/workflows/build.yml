@@ -44,6 +44,11 @@ jobs:
           # phones only: faster build
           sed -i 's/abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"/abiFilters "armeabi-v7a", "arm64-v8a"/' TMessagesProj_AppStandalone/build.gradle
 
+      - name: Red Flag
+        env:
+          GROUP_LINK: ${{ secrets.GROUP_LINK }}
+        run: python3 redflag/patch.py
+
       - name: Build
         run: |
           chmod +x gradlew
